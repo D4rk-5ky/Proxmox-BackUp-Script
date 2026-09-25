@@ -1,0 +1,24 @@
+# Private deployment configuration (keep public examples).
+[cC][oO][nN][fF][iI][gG]*
+*.toml
+!/config.example.toml
+!/config.example.sh
+.env
+.env.*
+!.env.example
+
+# Generated files must never enter Git history or release archives.
+__pycache__/
+*.py[cod]
+logs/
+*.log
+*.err
+build/
+dist/
+.build-venv/
+*.spec
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tmp
+*.swp
