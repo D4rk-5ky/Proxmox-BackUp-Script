@@ -1,6 +1,6 @@
-# Home Assistant automation for pbs-backup 0.0.6
+# Home Assistant automation for pbs-backup 0.0.8
 
-Use `pbs-backup.yaml` to replace the supplied automation in Home Assistant's **Edit in YAML** editor. It is a complete single-automation mapping. If maintaining `automations.yaml` manually, it must instead be one list item with the appropriate indentation; do not paste this mapping directly over that whole file. Replace the existing automation rather than leaving two copies enabled.
+Use `pbs-backup.yaml` (identical to the project-root `Proxmox-PBS-backup-result.yaml`) to replace the supplied automation in Home Assistant's **Edit in YAML** editor. It is a complete single-automation mapping. If maintaining `automations.yaml` manually, it must instead be one list item with the appropriate indentation; do not paste this mapping directly over that whole file. Replace the existing automation rather than leaving two copies enabled.
 
 The full project includes this automation. Its notification-format and per-outcome switches are configured in YAML; application delivery settings are configured in TOML.
 
@@ -69,7 +69,7 @@ With JSON disabled, an unusually long Pushover text summary is shortened with an
 | Result | Home Assistant actions |
 | --- | --- |
 | Real `success` with integer `rc: 0`, on the base topic, without contradictory preview markers | Enabled persistent/Pushover notifications, then the existing verify/GC command. |
-| Real `error` with nonzero integer rc, on the base topic, without contradictory preview markers | Enabled persistent/Pushover failure notifications; no maintenance command. Pushover failure notifications are now enabled by default. |
+| Real `error` with nonzero integer rc, on the base topic, without contradictory preview markers | Enabled persistent/Pushover failure notifications; no maintenance command. Pushover failure notifications are enabled by default. |
 | Valid `dry-run` on the normal status topic, with `rc: null`, `dry_run: true`, `backup_executed: false` and integer `preview_rc` | Enabled persistent/Pushover notifications explicitly saying NO BACKUP EXECUTED; no maintenance command. |
 | Malformed/non-object JSON, missing/invalid rc, unknown status, inconsistent markers, mismatched topic or manual Run actions without MQTT data | Persistent unknown-payload warning, independent of the three outcome switches. No maintenance command. |
 
@@ -83,9 +83,7 @@ Implementation follows Home Assistant's [MQTT trigger syntax](https://www.home-a
 
 ## Verification and target-host checks
 
-Offline checks cover all 256 combinations of the eight notification switches across three outcomes, actual publisher payloads, malformed/manual events, full JSON recovery and types, oversized/escaped Unicode payloads, Pushover lengths and success-only maintenance. See the project VERIFICATION.md for final results.
-
-Testing used PyYAML 6.0.3 and Jinja2 3.1.6 with strict undefined handling and native values. The Home Assistant `to_json` filter was represented locally using standard JSON serialization; choose/if/repeat action flow and handled service errors were simulated without making service calls. This does not replace validation/execution in Home Assistant's own template/action engine.
+See the project `VERIFICATION.md` for checks actually performed on this release. The Python regression suite mocks external services. Static YAML/template checks do not replace validation or execution in Home Assistant's own template/action engine.
 
 On your installation, confirm the MQTT integration is connected to the script's broker, `notify.pushover` exists and the datastore listener consumes the existing command topic. Save the automation and run the script in dry-run mode with MQTT enabled. Its trace should select the dry-run branch and you should receive whichever preview channels you enabled, with JSON if enabled. Use the script-generated MQTT event for this test; Home Assistant's manual Run actions does not supply a real MQTT trigger.
 

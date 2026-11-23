@@ -17,6 +17,26 @@ from typing import List, Optional
 from .logging_utils import ensure_dir, is_error_line, now_iso
 
 
+def query_local_guests() -> list:
+    """Read local QEMU/LXC inventory without changing selection or host state."""
+    if shutil.which("pvesh") is None:
+        raise ValueError("Guest inventory requires 'pvesh' on the Proxmox VE node.")
+    result = subprocess.run(
+        ["pvesh", "get", "/cluster/resources", "--type", "vm", "--output-format", "json"],
+        check=True, capture_output=True, text=True, timeout=30,
+    )
+    guests = json.loads(result.stdout)
+    if not isinstance(guests, list) or any(not isinstance(guest, dict) for guest in guests):
+        raise ValueError("Unexpected pvesh guest inventory.")
+    node = os.uname().nodename.split(".")[0]
+    local = [guest for guest in guests if guest.get("node") == node and guest.get("type") in ("qemu", "lxc")]
+    for guest in local:
+        vmid = str(guest.get("vmid", ""))
+        if not vmid.isascii() or not vmid.isdecimal() or int(vmid) <= 0:
+            raise ValueError("Invalid guest ID in pvesh inventory.")
+    return local
+
+
 def resolve_selection(args: argparse.Namespace) -> None:
     """Resolve exclusions and optional running-state selection before building argv."""
     excluded = set(args.exclude)
@@ -27,20 +47,9 @@ def resolve_selection(args: argparse.Namespace) -> None:
         args.exclude = []
 
     if args.only_running:
-        # vzdump has no --only-running flag. Query the local node without changing it.
-        if shutil.which("pvesh") is None:
-            raise ValueError("--only-running requires 'pvesh' on the Proxmox VE node.")
-        node = os.uname().nodename.split(".")[0]
-        result = subprocess.run(
-            ["pvesh", "get", "/cluster/resources", "--type", "vm", "--output-format", "json"],
-            check=True, capture_output=True, text=True, timeout=30,
-        )
-        guests = json.loads(result.stdout)
-        if not isinstance(guests, list) or any(not isinstance(guest, dict) for guest in guests):
-            raise ValueError("Unexpected pvesh guest inventory; refusing to start backup.")
-        running = {str(guest["vmid"]) for guest in guests
-                   if guest.get("node") == node and guest.get("status") == "running"
-                   and guest.get("type") in ("qemu", "lxc")}
+        # Reuse the read-only local inventory for both selection and telemetry.
+        running = {str(guest["vmid"]) for guest in query_local_guests()
+                   if guest.get("status") == "running"}
         selected = running - excluded if args.all else set(args.vmid) & running
         if not selected:
             raise ValueError("No running guests match the selection; no backup started.")
@@ -94,6 +103,7 @@ def run_command_stream(
     errfile: str,
     timeout: Optional[int] = None,
     dry_run: bool = False,
+    observer=None,
 ) -> int:
     """
     Run a command, stream combined stdout/stderr to terminal in real-time,
@@ -153,6 +163,13 @@ def run_command_stream(
                         lf.write(output)
                         lf.flush()
                         filter_errors(output, final=not data)
+                        if observer is not None and output:
+                            try:
+                                observer(output)
+                            except Exception:
+                                # Optional telemetry must never interrupt backup streaming.
+                                logger.warning("Live output observer failed; disabling observation for this run.")
+                                observer = None
                         if not data:
                             selector.unregister(proc.stdout)
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict
@@ -27,13 +28,16 @@ except ImportError:
     except ImportError:
         tomllib = None
 
-# TOML keys reuse argparse destinations; MQTT and MAIL drop repeated prefixes.
+# TOML keys reuse argparse destinations; MQTT, MAIL and LIVE drop repeated prefixes.
 CONFIG_SECTIONS = {
     "selection": ("all", "vmid", "exclude"),
     "backup": ("storage", "mode", "compress", "bwlimit", "only_running", "quiet",
                "timeout", "notes_template", "dry_run", "dry_run_mqtt", "dry_run_email"),
     "mail": ("mail_enabled", "mail_on_success", "mailto", "mailnotification"),
     "logging": ("log_dir", "log_prefix"),
+    "live": ("live_enabled", "live_refresh_seconds", "live_topic_prefix", "live_device_id",
+             "live_discovery", "live_discovery_prefix", "live_expire_after",
+             "live_publish_timeout", "live_on_dry_run"),
     "mqtt": ("mqtt_enabled", "mqtt_on_success", "mqtt_host", "mqtt_port", "mqtt_topic", "mqtt_user", "mqtt_pass",
              "mqtt_qos", "mqtt_retain", "mqtt_timeout", "mqtt_client_id",
              "mqtt_tls", "mqtt_cafile", "mqtt_insecure"),
@@ -63,7 +67,7 @@ def load_config(path: Path, parser: argparse.ArgumentParser) -> Dict[str, Any]:
         seen_sections.add(section)
         if section not in CONFIG_SECTIONS or not isinstance(values, dict):
             parser.error(f"Unknown or invalid TOML section: {section}.")
-        keys = {dest.removeprefix(section + "_") if section in ("mqtt", "mail") else dest: dest
+        keys = {dest.removeprefix(section + "_") if section in ("mqtt", "mail", "live") else dest: dest
                 for dest in CONFIG_SECTIONS[section]}
         for key, value in values.items():
             label = f"{section}.{key}"
@@ -137,8 +141,8 @@ def parse_args() -> argparse.Namespace:
     log.add_argument("--log-prefix", default="pbs-backup", help="Log filename prefix, without directory components.")
 
     mqttg = p.add_argument_group("MQTT")
-    mqttg.add_argument("--mqtt-enabled", action=argparse.BooleanOptionalAction, default=True, help="Enable MQTT failure notifications; disabling also suppresses opted-in previews and removes the Paho/host/topic requirement.")
-    mqttg.add_argument("--mqtt-on-success", action=argparse.BooleanOptionalAction, default=False, help="Also publish real-backup success when MQTT is enabled. Failures remain enabled; previews use dry-run-mqtt separately.")
+    mqttg.add_argument("--mqtt-enabled", action=argparse.BooleanOptionalAction, default=True, help="Enable MQTT failure notifications; disabling suppresses opted-in previews and live telemetry and removes the Paho/host/topic requirement.")
+    mqttg.add_argument("--mqtt-on-success", action=argparse.BooleanOptionalAction, default=False, help="Also publish real-backup completion success when MQTT is enabled; live telemetry is independent. Failures remain enabled; previews use dry-run-mqtt separately.")
     mqttg.add_argument("--mqtt-host", default=None, help="MQTT broker host/IP")
     mqttg.add_argument("--mqtt-port", type=int, default=1883, help="MQTT broker port (1..65535); TLS does not change the port automatically.")
     mqttg.add_argument("--mqtt-topic", default=None, help="MQTT topic (e.g. proxmox/backup/pbs)")
@@ -153,6 +157,26 @@ def parse_args() -> argparse.Namespace:
     tls.add_argument("--mqtt-tls", action="store_true", help="Enable verified TLS; choose the broker TLS port explicitly (often 8883).")
     tls.add_argument("--mqtt-cafile", default=None, help="Custom trusted CA file; requires --mqtt-tls; omitted uses system trust.")
     tls.add_argument("--mqtt-insecure", action="store_true", help="Disable TLS hostname verification; requires --mqtt-tls; unsafe for production.")
+
+    live = p.add_argument_group("Home Assistant live backup preview")
+    live.add_argument("--live-enabled", action=argparse.BooleanOptionalAction, default=False,
+                      help="Enable separate live MQTT telemetry; also requires MQTT.enabled. Does not enable completion-success events.")
+    live.add_argument("--live-refresh-seconds", type=int, default=5,
+                      help="Positive live refresh/heartbeat interval in seconds; rates average observed byte deltas over the actual interval.")
+    live.add_argument("--live-topic-prefix", default="proxmox/backup/live",
+                      help="MQTT prefix for <prefix>/<device_id>/state and /last_result; keep separate from completion topic.")
+    live.add_argument("--live-device-id", default=None,
+                      help="Stable HA identity: 1..80 lowercase letters/digits/underscores; empty TOML auto-hashes node and config path. Use distinct IDs per simultaneous job.")
+    live.add_argument("--live-discovery", action=argparse.BooleanOptionalAction, default=True,
+                      help="Publish retained HA discovery for live sensors; disabling does not remove previously discovered entities.")
+    live.add_argument("--live-discovery-prefix", default="homeassistant",
+                      help="Home Assistant MQTT discovery prefix; match the HA integration setting.")
+    live.add_argument("--live-expire-after", type=int, default=45,
+                      help="Live sensor expiry seconds; must exceed twice refresh-seconds plus publish-timeout. Last result does not expire.")
+    live.add_argument("--live-publish-timeout", type=int, default=5,
+                      help="Positive whole-batch publisher deadline (DNS/connect included); background failures preserve backup result. Final drain waits at most one second.")
+    live.add_argument("--live-on-dry-run", action=argparse.BooleanOptionalAction, default=False,
+                      help="Explicitly allow live dry-run state with no backup; never overwrites retained real last_result. Independent of dry-run-mqtt/email.")
 
     initial = p.parse_args()  # Help/version exit here without reading config or secrets.
     config_path = Path(initial.config).expanduser().resolve()
@@ -198,6 +222,16 @@ def parse_args() -> argparse.Namespace:
             p.error(str(e))
     if not args.log_dir.strip():
         p.error("LOGGING.log_dir / --log-dir must not be empty.")
+    if args.live_refresh_seconds <= 0 or args.live_publish_timeout <= 0:
+        p.error("LIVE.refresh_seconds and LIVE.publish_timeout must be positive integers.")
+    if args.live_expire_after <= 2 * args.live_refresh_seconds + args.live_publish_timeout:
+        p.error("LIVE.expire_after must exceed two refresh intervals plus publish_timeout.")
+    if args.live_device_id is not None and not re.fullmatch(r"[a-z0-9_]{1,80}", args.live_device_id):
+        p.error("LIVE.device_id must be 1..80 lowercase letters, digits or underscores, or empty in TOML for automatic identity.")
+    for name in ("live_topic_prefix", "live_discovery_prefix"):
+        value = getattr(args, name)
+        if not value.strip("/").strip() or any(char in value for char in ("+", "#", "\x00")) or len(value.encode("utf-8")) > 65000:
+            p.error(f"--{name.replace('_', '-')} requires a nonempty MQTT prefix without wildcards or NUL (up to 65000 UTF-8 bytes).")
     directory = Path(args.log_dir).expanduser()
     args.log_dir = str(directory if directory.is_absolute() else SCRIPT_DIR / directory)
     return args

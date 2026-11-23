@@ -1,148 +1,227 @@
 {
-  "source_archive": "Proxmox-BackUp-Script-0.0.5.zip",
-  "source_archive_sha256": "2ee3644457a0ba3591652d5b2686e17f5e4d1bccccae197ebcf3bcefb0fffe80",
-  "source_version": "0.0.5",
-  "version": "0.0.6",
+  "source_archive": "Proxmox-BackUp-Script-0.0.7.zip",
+  "source_archive_sha256": "5361ebbdb2a8827d89d29df1dfb016b1415ebb60623ffe624fbff415c5b73d95",
+  "source_archive_comment": "",
+  "source_version": "0.0.7",
+  "version": "0.0.8",
   "previous_files": [
     {
       "relative_path": ".gitignore",
-      "bytes": 532,
-      "sha256": "34314d15a2dcc1495bda7b970fe83048bda3fb9512db8bcce9e1f00e3cffa9ed",
+      "bytes": 359,
+      "sha256": "9967143c315c1336c2bb9ac4cf4244e3f0ab8f86c07bdfe3727ff106157e650f",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "LEGAL.md",
       "bytes": 1385,
       "sha256": "a60677aaafa472394e198454788240c91f520b1d778f2952f92e77431c096cd2",
+      "supplied_unix_mode": "0o100644",
       "release_status": "unchanged"
     },
     {
       "relative_path": "ORIGINAL_MANIFEST.json",
-      "bytes": 1649,
-      "sha256": "1ed9de170e42ffc0ab2c8d458118dc75200a5baf730a181df0d2da35803bae96",
-      "release_status": "updated"
+      "bytes": 1790,
+      "sha256": "e69cadb2bad699ee2584d6ed983a6403ce9d77cd69966954a716a750852fec6b",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
     },
     {
       "relative_path": "PREVIOUS_RELEASE_MANIFEST.json",
-      "bytes": 3605,
-      "sha256": "96444efab244846ce8b378065d83422f27c6982b040469dad0222dc717c5ad28",
+      "bytes": 8836,
+      "sha256": "6ae9feac671a607c915afcaa39ea555b86540c362fda2a2d16b75d88e9075100",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "Proxmox-PBS-backup-result.yaml",
+      "bytes": 8812,
+      "sha256": "2eaf7157bca8899ef27959616a939f8eb71c6a3f57041dc0daa5cfffca0232d4",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "README.md",
-      "bytes": 24034,
-      "sha256": "f968e5bd9fb4d29a04c3992304c60a44ed434db7599136fc8dac8d7d3dd737b5",
+      "bytes": 28616,
+      "sha256": "e40b210ce24ce950cafbdddd64ff0b869f26c99629619c0a7102d59f0846a5d8",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "RELEASE_MANIFEST.sha256",
-      "bytes": 1773,
-      "sha256": "1e0a72d9d8cb1b4c7498904bbef05f3099cdef825764e47ac9e9b9980bc36347",
+      "bytes": 2494,
+      "sha256": "8dc2553a3785a324d26b8891869d3e05f098f4706cbccdc2da01d167edec7ee8",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "VERIFICATION.md",
-      "bytes": 5561,
-      "sha256": "fe53cd2876759aecb8ba97db82cd089aa3dce0422b3805de66a99eedcb59061f",
+      "bytes": 6748,
+      "sha256": "ff817ddacdcce5392bcad062594d274f8c74ec0a444b9ef348cf0ea11f8a66ed",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "VERSION",
       "bytes": 6,
-      "sha256": "ae86e790678acc7fc14f18e559c2f8c4972634d5b1b74a2a297565b8c90f804a",
+      "sha256": "fc5ee663ec9085c4d4fdc11401a3b21dd931a3fa33e335df4fc0ff61870bfaa0",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "VERSIONING.md",
-      "bytes": 16453,
-      "sha256": "ad96d77f352579af2267feb5e45a96d36c9998be868152c28e7168394e756229",
+      "bytes": 21237,
+      "sha256": "09ab308e0fb16dc23d8888783b9afbd036c56e3c7697550d12bc0fae670f5b0b",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "build.py",
+      "bytes": 3995,
+      "sha256": "7aa844849050690d0e5ff4467d2cdfd4bcc585cbe432ad2ca18e2576f104f045",
+      "supplied_unix_mode": "0o100755",
       "release_status": "updated"
     },
     {
       "relative_path": "commented_code_map.md",
-      "bytes": 27732,
-      "sha256": "2112ea68c01449ebf6f5bb26ffb84552b23fde0b4557611161dbe9ecde24de0f",
-      "release_status": "updated"
-    },
-    {
-      "relative_path": "config.example.sh",
-      "bytes": 3162,
-      "sha256": "9d934e3d5de63e1d43b002207ab194cdd235373082cda35d33a84d941cc87127",
+      "bytes": 32436,
+      "sha256": "cc36c86d768bb92479f20559ea8201b5fe44857e20b806ef25879f2212129090",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "config.example.toml",
-      "bytes": 8027,
-      "sha256": "78449cc4941f9120b16028efd50b34eb674b1c4a4e2ee22b4cd64187139a9665",
+      "bytes": 9546,
+      "sha256": "74e166a0a7e227f0256422a6651f052668473ec170ba38302c388b26d52c1bcc",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "homeassistant/README.md",
+      "bytes": 9583,
+      "sha256": "a66a52b005264979859a1a598bf1ab32c1a950381b3fe296e0da0ac0c0355f92",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "homeassistant/pbs-backup.yaml",
+      "bytes": 8812,
+      "sha256": "2eaf7157bca8899ef27959616a939f8eb71c6a3f57041dc0daa5cfffca0232d4",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs-backup",
       "bytes": 197,
       "sha256": "e66a4444187158cf6f4ec3124ecb4eee0f7c0eef4a1ee701fe7d1f4d5dc0e937",
-      "release_status": "unchanged"
-    },
-    {
-      "relative_path": "pbs-backup.toml",
-      "bytes": 8171,
-      "sha256": "6e457e5aebf4e3e4d8a5331318bd0c4e1819d73c316e476ad7bc120821de7601",
+      "supplied_unix_mode": "0o100755",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/__init__.py",
       "bytes": 99,
-      "sha256": "85e00596dd3cb43bceb47e08aa4aaefeed4a02789654f41fbfbdb50f7d08bbaf",
+      "sha256": "61ead65bc67ddd1d141d541f076e71d34448255ce6ba44709ac8ce3e1f45e0f1",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/app.py",
-      "bytes": 4017,
-      "sha256": "5c5e7e66357a6d9a4c3f38ee7fc35dc807d518fd1c23163dc5c36aa6fd29e955",
+      "bytes": 4380,
+      "sha256": "3bed814dc21401ca5d3c4640c7ea076940d710ffbc1b5c6b9682e53fb8dee972",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/backup.py",
-      "bytes": 6685,
-      "sha256": "6c3b8f1c10292f11658288b67082c9a3c517aac52c920576bc982d7b9fe05681",
+      "bytes": 6936,
+      "sha256": "36bc744ef623b938edc51021df49cc5b29085842a49bb24a8069e3e08ac8c6da",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/cli.py",
-      "bytes": 11819,
-      "sha256": "4c33cf1af63f75ef9911951d06b3bf21bfff336e54a6a6940725269530288719",
+      "bytes": 13783,
+      "sha256": "22eb3e831624a48f1baded1488d1085a586f75fb944f67f6e8deaa141f223467",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/logging_utils.py",
       "bytes": 2293,
       "sha256": "656b0c554d2c6647c35c01798ade6c47c0962e38b21172622db6ea16ae3096d0",
+      "supplied_unix_mode": "0o100644",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/notifications.py",
-      "bytes": 7500,
-      "sha256": "0cc51ad8da3a47bf6848f63364f6eb60379897eec7b617ca58813928456a28af",
-      "release_status": "updated"
+      "bytes": 7460,
+      "sha256": "ef02a859aa5ce21885359f2b102ada9a42105405a418bc514c2cf17afd37b299",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/supplied-0.0.6/ORIGINAL_MANIFEST.json",
+      "bytes": 1790,
+      "sha256": "e69cadb2bad699ee2584d6ed983a6403ce9d77cd69966954a716a750852fec6b",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/supplied-0.0.6/PREVIOUS_RELEASE_MANIFEST.json",
+      "bytes": 4765,
+      "sha256": "cdd1fddd17aa759f1550755692557ac779b624be78f5297c3d0df362dc8541d0",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/supplied-0.0.6/RELEASE_MANIFEST.sha256",
+      "bytes": 2209,
+      "sha256": "a264d97e158e82530f9d8727e85682a9f19e5942d93d32a9a113cdc3c6a93ec3",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "requirements-build.txt",
+      "bytes": 212,
+      "sha256": "0169138284473bf6e88f21bb9bba3738ec42f3ebe4282f6d8ddb1618e947bd4d",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
     },
     {
       "relative_path": "requirements.txt",
       "bytes": 55,
       "sha256": "c97368f7d2ea08b0dd148971700eb468cd9cb094bde804b94c9b2c9a15a0fc97",
+      "supplied_unix_mode": "0o100644",
       "release_status": "unchanged"
     },
     {
-      "relative_path": "tests/test_pbs_backup.py",
-      "bytes": 37552,
-      "sha256": "bf2ec3d79503449d0e580aaca7986245ec88f76457ac533b122b1fdee650047d",
+      "relative_path": "tests/test_build.py",
+      "bytes": 5649,
+      "sha256": "efd62c09f78a36e589b513308cdecc8029e6f251f8dc314b7c8625d15210d624",
+      "supplied_unix_mode": "0o100644",
       "release_status": "updated"
+    },
+    {
+      "relative_path": "tests/test_pbs_backup.py",
+      "bytes": 43559,
+      "sha256": "c06d6b03358d33e49346b0cdca1b8963c81ebc4df5fd6d634562eec6a48ef34e",
+      "supplied_unix_mode": "0o100644",
+      "release_status": "unchanged"
     }
   ],
-  "removed_previous_files": [],
+  "removed_necessary_files": [],
+  "excluded_generated_files": [],
   "added_release_files": [
-    "build.py",
-    "homeassistant/README.md",
-    "homeassistant/pbs-backup.yaml",
-    "requirements-build.txt",
-    "tests/test_build.py"
-  ]
+    "PROXMOX_OUTPUT.md",
+    "examples/live-payloads.json",
+    "homeassistant/LIVE_PREVIEW.md",
+    "homeassistant/live-dashboard.yaml",
+    "pbs_backup/live.py",
+    "pbs_backup/progress.py",
+    "provenance/live-template.json",
+    "provenance/releases/0.0.7/PREVIOUS_RELEASE_MANIFEST.json",
+    "provenance/releases/0.0.7/RELEASE_MANIFEST.sha256",
+    "tests/test_live_progress.py"
+  ],
+  "verification_basis": "Compared against the actual supplied ZIP. Historical upstream hashes in ORIGINAL_MANIFEST.json were preserved, not independently reverified."
 }

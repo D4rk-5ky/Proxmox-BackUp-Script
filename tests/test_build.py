@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 spec = importlib.util.spec_from_file_location('pbs_build', ROOT / 'build.py')
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
@@ -17,6 +18,22 @@ spec.loader.exec_module(builder)
 
 class BuildTests(unittest.TestCase):
     """Protect private files and verify the declared bundle dependencies."""
+
+    def test_help_version_without_dependencies(self):
+        """Inspection exits before dependency checks, building or output creation."""
+        for flag in ('--help', '--version'):
+            with self.subTest(flag=flag), \
+                 patch.object(sys, 'argv', ['build.py', flag]), \
+                 patch.object(builder.importlib.util, 'find_spec') as find, \
+                 patch.object(builder.subprocess, 'run') as run, \
+                 contextlib.redirect_stdout(io.StringIO()) as output:
+                with self.assertRaises(SystemExit) as caught:
+                    builder.main()
+                self.assertEqual(caught.exception.code, 0)
+                self.assertIn((ROOT / 'VERSION').read_text().strip() if flag == '--version'
+                              else '--output-dir', output.getvalue())
+                find.assert_not_called()
+                run.assert_not_called()
 
     def test_existing_bundle_refused(self):
         """An existing deployment, including private settings, must never be overwritten."""
@@ -68,7 +85,7 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(builder.main(), 0)
             dest = output / 'pbs-backup'
             self.assertEqual({p.name for p in dest.iterdir()},
-                             {'pbs-backup', '_internal', 'config.example.toml', 'README.md', 'LEGAL.md', 'VERSION', 'homeassistant'})
+                             {'pbs-backup', '_internal', 'config.example.toml', 'README.md', 'LEGAL.md', 'VERSION', 'PROXMOX_OUTPUT.md', 'homeassistant'})
             self.assertEqual((dest / 'config.example.toml').read_bytes(), (ROOT / 'config.example.toml').read_bytes())
             self.assertEqual(list(work.iterdir()), [])
 

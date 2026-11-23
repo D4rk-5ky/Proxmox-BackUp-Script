@@ -1,0 +1,59 @@
+# Built-in HA cards only. Set LIVE.device_id="pve1_backup", or replace all IDs.
+# Confirm actual entity IDs in HA: collisions/renames can change them.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Proxmox backup — live job
+    entities:
+      - sensor.pbs_live_pve1_backup_status
+      - sensor.pbs_live_pve1_backup_guest_overview
+      - sensor.pbs_live_pve1_backup_current_item
+      - sensor.pbs_live_pve1_backup_phase
+      - sensor.pbs_live_pve1_backup_completed
+      - sensor.pbs_live_pve1_backup_total
+      - sensor.pbs_live_pve1_backup_succeeded
+      - sensor.pbs_live_pve1_backup_failed
+      - sensor.pbs_live_pve1_backup_processed_mib_per_second
+      - sensor.pbs_live_pve1_backup_write_mib_per_second
+      - sensor.pbs_live_pve1_backup_processed_bytes
+      - sensor.pbs_live_pve1_backup_runtime_seconds
+      - sensor.pbs_live_pve1_backup_last_heartbeat
+      - sensor.pbs_live_pve1_backup_last_result
+  - type: gauge
+    entity: sensor.pbs_live_pve1_backup_current_percent
+    name: Current VM transfer (%)
+    min: 0
+    max: 100
+  - type: gauge
+    entity: sensor.pbs_live_pve1_backup_progress_percent
+    name: Overall guest progress (%)
+    min: 0
+    max: 100
+  - type: markdown
+    title: Guest results and diagnostics
+    content: |-
+      {% set live = 'sensor.pbs_live_pve1_backup_status' %}
+      {% set last = 'sensor.pbs_live_pve1_backup_last_result' %}
+      {% set source = last if states(live) in ['unknown', 'unavailable'] else live %}
+      {% if source == last %}**Showing the retained last real-run result.**{% else %}**Live job observations.**{% endif %}
+
+      {% if state_attr(source, 'dry_run') %}**DRY-RUN — NO BACKUP EXECUTED**{% endif %}
+
+      Total source: {{ state_attr(source, 'total_source') or 'unknown' }}
+      {% if state_attr(source, 'selection_changed') %}Selection changed since the inventory snapshot.{% endif %}
+
+      | Guest | Type | Transfer | Result |
+      | --- | --- | --- | --- |
+      {% for row in state_attr(source, 'guests') or [] %}
+      | {{ row.vmid }} {{ row.name }} | {{ row.type }} | {{ row.percent if row.percent is not none else '?' }}% | {{ row.status }} |
+      {% else %}
+      | No guest output observed yet | | | |
+      {% endfor %}
+
+      Rate sample age: {{ state_attr(source, 'rate_sample_age_seconds') if state_attr(source, 'rate_sample_age_seconds') is not none else '?' }} s.
+      Rates reflect observed QEMU logical processing and an estimated write rate, **not exact network throughput**. Unknown values are expected for containers or missing progress output.
+
+      Error: {{ state_attr(source, 'error') or 'None reported' }}
+      ```text
+      {{ state_attr(source, 'stderr') or 'No recognized child error lines' }}
+      ```

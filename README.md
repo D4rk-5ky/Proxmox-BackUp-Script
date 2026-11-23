@@ -1,6 +1,8 @@
 # Proxmox → PBS backup with MQTT status
 
-Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then run **`sudo ./pbs-backup`**. Settings flags are not needed. The app backs up VMs and containers through `vzdump`, keeps full logs in a **`logs/` folder beside the script**, writes **only error messages to `.err`**, and sends enabled failure notifications. Success email and MQTT are disabled by default.
+Current version: **0.0.8**.
+
+Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then run **`sudo ./pbs-backup`**. Settings flags are not needed. The app backs up VMs and containers through `vzdump`, keeps full logs in a **`logs/` folder beside the script**, writes **only error messages to `.err`**, and sends enabled failure notifications. Success completion email and MQTT events are disabled by default. Optional live MQTT monitoring is configured separately in `[LIVE]`.
 
 ⚠️ AI-assisted / vibe-coded experimental software. Use at your own risk. Read the full disclaimer below before using this on real data.
 
@@ -66,15 +68,35 @@ python3 -m venv .build-venv
 
 The first command creates an isolated build environment; the second installs application dependencies, PyInstaller and Tomli; the third builds `dist/pbs-backup/`. On systems without venv support, install your distribution's Python venv package first. The build collects all `pbs_backup` and `paho.mqtt` modules and explicitly includes Tomli for older Python builds. It packages the Python runtime and libraries, not system `vzdump`, `pvesh` or sendmail.
 
-Deploy the **entire** `dist/pbs-backup/` directory, including `_internal/`. Inside it, copy `config.example.toml` to `config.toml`, configure it and run `sudo ./pbs-backup`. Config and default `logs/` are beside the executable, never inside `_internal/`. Private settings are external so editing them does not require rebuilding. The builder copies only the public example, README, legal text, version and Home Assistant example; it does not copy private configs or logs.
+Deploy the **entire** `dist/pbs-backup/` directory, including `_internal/`. Inside it, copy `config.example.toml` to `config.toml`, configure it and run `sudo ./pbs-backup`. Config and default `logs/` are beside the executable, never inside `_internal/`. Private settings are external so editing them does not require rebuilding. The builder copies only the public example, README, legal text, version, Proxmox output reference and Home Assistant examples; it does not copy private configs or logs.
 
-`python build.py --help` explains `--output-dir PATH` (parent of the bundle, default project `dist/`) and `--work-dir PATH` (temporary build parent, default project `build/`). Explicit relative paths use the current directory. Temporary specs/cache/work are cleaned on exit. An existing output bundle is refused to protect private settings; choose a new output directory to rebuild. Failed builds may leave partial output, which you should inspect before removing. Building on macOS is allowed for local smoke checks only.
+`python3 build.py --version` prints the application version being packaged and exits before checking build dependencies. `python3 build.py --help` explains `--output-dir PATH` (parent of the bundle, default project `dist/`) and `--work-dir PATH` (temporary build parent, default project `build/`). Explicit relative paths use the current directory. Temporary specs/cache/work are cleaned on exit. An existing output bundle is refused to protect private settings; choose a new output directory to rebuild. Failed builds may leave partial output, which you should inspect before removing. Building on macOS is allowed for local smoke checks only.
 
 ## Home Assistant notifications
 
-The anonymous [automation](homeassistant/pbs-backup.yaml) and [setup guide](homeassistant/README.md) use the normal MQTT topic for dry-run, success and failure. Edit the YAML to choose Pushover/persistent notifications and full MQTT JSON for each outcome; no Python editing is needed. Configure the status and maintenance command topics and your Home Assistant integrations.
+The anonymous [automation](homeassistant/pbs-backup.yaml) (also provided as [Proxmox-PBS-backup-result.yaml](Proxmox-PBS-backup-result.yaml)) and [setup guide](homeassistant/README.md) use the normal MQTT topic for dry-run, success and failure. Edit the YAML to choose Pushover/persistent notifications and full MQTT JSON for each outcome; no Python editing is needed. Configure the status and maintenance command topics and your Home Assistant integrations.
 
 **To receive real-success events or trigger the automation's success-only verify/GC request, set `MQTT.on_success = true`.** Its default false deliberately sends no success event. Failure notifications still work with enabled MQTT. Dry-run MQTT requires `BACKUP.dry_run_mqtt = true` and never triggers maintenance.
+
+## Live backup preview in Home Assistant
+
+Enable `LIVE.enabled = true` to observe actual backup execution through a separate live channel. It shows the current guest as **4/5**, confirmed success/failure counts, per-QEMU-VM transfer percentage, overall progress weighted equally by guest, and logical processing/estimated write rates in MiB/s averaged over the actual refresh interval. It includes 16 MQTT-discovered sensors and a guest table using built-in HA cards.
+
+Use the [live setup guide](homeassistant/LIVE_PREVIEW.md) and [dashboard card](homeassistant/live-dashboard.yaml). Edit the existing `[LIVE]` table in config.toml:
+
+```toml
+[LIVE]
+enabled = true
+device_id = "pve1_backup"
+refresh_seconds = 5
+on_dry_run = false
+```
+
+MQTT.enabled remains the master switch, and broker/auth/QoS/TLS settings are reused. For a safe discovery-only preview with BACKUP.dry_run=true, explicitly set LIVE.on_dry_run=true. No real backup percentages or rates can be measured in a dry-run. After reviewing the command, set BACKUP.dry_run=false to observe an actual backup. Use distinct device IDs for simultaneous jobs and adjust the dashboard entity names if needed.
+
+The live channel does not use MQTT.topic or trigger the existing maintenance automation. It publishes non-retained state, retained discovery and a retained last real-run result. Live sensors expire while idle; the dashboard then labels the retained last result. Network work runs in a bounded background publisher, and live failures preserve the backup exit code. A local telemetry lock protects each identity without changing vzdump's backup concurrency.
+
+Container file backups and quiet/unrecognized output can leave percentages/rates unknown. All-guest totals are labelled inventory snapshots and can change after selection. Logical bytes and estimated writes are **not exact network traffic**. Overall progress weights guests equally and describes attempted work; failure remains explicit even if every guest has been attempted. See [Proxmox output research and calculations](PROXMOX_OUTPUT.md) for official code references and limits.
 
 ## Configuration rules and paths
 
@@ -83,7 +105,7 @@ The anonymous [automation](homeassistant/pbs-backup.yaml) and [setup guide](home
 - Relative `LOGGING.log_dir` values always start beside the script. Default `"logs"` creates that directory automatically. An absolute value explicitly selects another directory.
 - A relative `MQTT.cafile` value in TOML starts beside the selected TOML file. A CLI `--mqtt-cafile` override uses the working directory. `~` is expanded for TOML CA paths, config paths, and log directory paths.
 - Settings precedence is explicit CLI overrides, then TOML, then built-in defaults. Normal usage only needs TOML. Help displays built-in defaults, not your loaded file or password.
-- Categories are `[SELECTION]`, `[BACKUP]`, `[MAIL]`, `[LOGGING]`, and `[MQTT]`. Category names are case-insensitive; keys stay lowercase. Repeating a category with different casing (such as `[MQTT]` and `[mqtt]`) is rejected, even with different keys.
+- Categories are `[SELECTION]`, `[BACKUP]`, `[MAIL]`, `[LOGGING]`, `[MQTT]`, and `[LIVE]`. Category names are case-insensitive; keys stay lowercase. Repeating a category with different casing (such as `[MQTT]` and `[mqtt]`) is rejected, even with different keys.
 - Unknown sections/keys, wrong types, invalid syntax/duplicate keys, and unreadable/missing config files stop the run. Syntax, key, type, and choice errors in the file are rejected even if a CLI override would replace that setting. Missing required destinations also stop the run.
 - Strings need quotes; booleans are unquoted `true`/`false`; guest lists use arrays such as `[100, 101]`. Empty optional strings mean unset. TOML has no null: `BACKUP.timeout = 0` disables that deadline.
 - TOML values are not shell commands, and environment variables such as `$PASSWORD` are not expanded. Passwords stored in TOML stay off the process command line, but the file is plaintext. Use `chmod 600 config.toml` to restrict access before saving secrets.
@@ -96,11 +118,11 @@ There is no automatically installed scheduler, config-writing command, restore o
 
 Git ignore rules apply to untracked files; they do not remove files already committed, prevent forced additions, or erase repository history. To stop tracking an already tracked `config.toml` while keeping it on disk, run `git rm --cached -- config.toml`, then commit that change. Use the actual path for another tracked private config. `git check-ignore -v --no-index config.toml` shows the applicable ignore rule; `git status --short --untracked-files=all` shows what Git would report as changed or untracked.
 
-The ZIP retains `config.example.sh` and `pbs-backup.toml` to preserve existing project files. Both contain placeholders and are ignored by Git. The Bash file remains an optional override example; the retained TOML may be explicitly selected with `--config pbs-backup.toml`, but neither is automatically loaded. Normal setup uses `config.example.toml` and your private `config.toml`. The ZIP contains no private `config.toml`.
+The ZIP includes the public `config.example.toml` template. Create your private `config.toml` locally; it is not included in the ZIP.
 
 ## Every configuration option
 
-All 34 settings are present and commented in `config.example.toml`, ready to copy into `config.toml`. The tables show their meanings and optional CLI equivalents. Boolean CLI switches enable their setting. Channel `enabled` and `on_success` settings also have explicit `--no-...` overrides; selection has `--no-all`. For other booleans, edit TOML to disable them.
+All 43 settings are present and commented in `config.example.toml`, ready to copy into `config.toml`. The tables show their meanings and optional CLI equivalents. Boolean CLI switches enable their setting. Channel `enabled` and `on_success` settings also have explicit `--no-...` overrides; selection has `--no-all`. LIVE booleans also have negative overrides. For other booleans, edit TOML to disable them; omitting a flag does not reset a saved true value. In particular, disable `dry_run_mqtt`/`dry_run_email` in TOML for a silent preview when those opt-ins were previously saved.
 
 ### `[SELECTION]`
 
@@ -173,7 +195,7 @@ Logs are initialized after config validation and before runtime preflight, so ro
 
 | Key / optional flag | Default | Purpose and example |
 | --- | --- | --- |
-| `enabled` / `--mqtt-enabled`, `--no-mqtt-enabled` | `true` | Master switch. When false, no MQTT sends or Paho/broker requirement, including previews. |
+| `enabled` / `--mqtt-enabled`, `--no-mqtt-enabled` | `true` | Master switch. When false, no MQTT sends or Paho/broker requirement, including previews and live telemetry. |
 | `on_success` / `--mqtt-on-success`, `--no-mqtt-on-success` | `false` | Enabled MQTT always attempts real-backup failure publication. Set true to also publish success; preview opt-in is independent. |
 | `host` / `--mqtt-host HOST` | Required when enabled | Broker hostname/IP, e.g. `"mqtt.example.com"`. No URL scheme. |
 | `port` / `--mqtt-port N` | `1883` | Integer 1–65535; TLS does not change it automatically. |
@@ -189,6 +211,22 @@ Logs are initialized after config validation and before runtime preflight, so ro
 | `insecure` / `--mqtt-insecure` | `false` | Explicitly disable TLS hostname verification; requires TLS. Unsafe for production. |
 
 For TLS authentication, edit the existing MQTT section to set `tls = true`, `port = 8883` (or your broker's port), `user`, `pass`, and optionally `cafile = "certs/backup-ca.pem"`. Keep `insecure = false` for verified hostname checking.
+
+### `[LIVE]`
+
+| Key / optional flag | Default | Purpose |
+| --- | --- | --- |
+| `enabled` / `--live-enabled`, `--no-live-enabled` | `false` | Enable live telemetry, also requiring MQTT.enabled. Does not enable completion-success events. |
+| `refresh_seconds` / `--live-refresh-seconds N` | `5` | Positive integer refresh/heartbeat interval. Rates use actual elapsed time; no new recognized byte sample means unknown rate. |
+| `topic_prefix` / `--live-topic-prefix PREFIX` | `"proxmox/backup/live"` | Topics become PREFIX/DEVICE/state and /last_result. No wildcards/NUL; max 65000 UTF-8 bytes. |
+| `device_id` / `--live-device-id ID` | `""` in TOML | Empty auto-hashes node and resolved config path. Otherwise 1–80 lowercase letters/digits/underscores. Dashboard example uses pve1_backup. |
+| `discovery` / `--live-discovery`, `--no-live-discovery` | `true` | Retained HA sensor discovery, refreshed every 300 seconds. Turning it off does not remove old discovery. |
+| `discovery_prefix` / `--live-discovery-prefix PREFIX` | `"homeassistant"` | Match the HA integration's MQTT discovery prefix; same prefix validation as topic_prefix. |
+| `expire_after` / `--live-expire-after N` | `45` | Live sensor expiry seconds; must exceed 2 × refresh_seconds + publish_timeout. Retained last_result does not expire. |
+| `publish_timeout` / `--live-publish-timeout N` | `5` | Positive integer whole publisher-batch deadline, including DNS/connect. Final drain waits at most one second; publisher cleanup can add up to 1.2 seconds. |
+| `on_dry_run` / `--live-on-dry-run`, `--no-live-on-dry-run` | `false` | Separate explicit live dry-run opt-in, requiring LIVE.enabled and MQTT.enabled. Never overwrites retained real last_result. |
+
+Live publishing reuses MQTT.host/port/user/pass/qos/tls/cafile/insecure. Its client ID uses MQTT.client_id (or pbs-backup) plus a live/PID suffix, separate from completion publication. Optional all-guest counting queries local inventory with a 30-second deadline; a telemetry count failure leaves the total unknown and preserves backup selection. The only-running selection query remains mandatory when that backup filter is requested.
 
 ## Optional MQTT and email during dry-run
 
@@ -237,6 +275,11 @@ After config and runtime preflight succeed, every enabled notification channel i
 | `sudo ./pbs-backup -c /path/to/settings.toml` (equivalent to `--config`) | Use a different TOML file; does not relocate the default logs folder. |
 | `./pbs-backup -h` or `./pbs-backup --help` | Explain all optional CLI overrides and built-in defaults, then exit without reading TOML. |
 | `./pbs-backup --version` | Print version and exit. |
+| `python3 build.py --help` | Explain builder flags and output/work directory defaults. |
+| `python3 build.py --version` | Print the application version packaged by the builder and exit. |
+| `sudo ./pbs-backup --live-enabled` | Observe actual backup/preview according to saved BACKUP.dry_run; live previews additionally require live-on-dry-run. |
+| `sudo ./pbs-backup --dry-run --live-enabled --live-on-dry-run` | Safe live discovery/state test without executing a backup. |
+| `sudo ./pbs-backup --no-live-enabled` | Disable live telemetry for one invocation, keeping saved completion policies. |
 | `sudo ./pbs-backup --dry-run` | Force preview mode for one invocation; TOML notification opt-ins still apply. |
 | `sudo ./pbs-backup --dry-run --dry-run-mqtt` | Force a preview and enable its MQTT test message. |
 | `sudo ./pbs-backup --dry-run --mail-enabled --dry-run-email --mailto admin@example.com` | Force a preview and enable its email test. |
@@ -245,8 +288,6 @@ After config and runtime preflight succeed, every enabled notification channel i
 | `chmod 600 config.toml` | Restrict read/write access to the file owner before storing credentials. |
 | `python3 -B -m unittest discover -s tests -v` | Run the offline regression suite; `-B` suppresses bytecode caches. Requires TOML support, not root/PVE/MQTT. |
 | `sha256sum -c RELEASE_MANIFEST.sha256` | On Linux, verify packaged file hashes from the extracted project directory. |
-
-`config.example.sh` is an optional Bash array example for CLI overrides. To use it, edit its placeholders, run `source ./config.example.sh` in Bash, then `sudo ./pbs-backup "${PBS_BACKUP_ARGS[@]}"`. Sourcing only loads the array. A valid TOML file is still loaded; the array overrides its settings and includes dry-run. You can ignore this file when using TOML normally.
 
 ## MQTT status, exit codes, and troubleshooting
 

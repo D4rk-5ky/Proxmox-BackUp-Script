@@ -1,0 +1,12 @@
+{
+  "source_archive": "syncerate-mqtt-template.zip",
+  "source_archive_sha256": "da4b7737a6701cb774b1e0370249aeb26af1f48e1a35ccd07f85332d573a50be",
+  "reference_module": "syncerate-mqtt-template/ha_live_preview.py",
+  "reference_module_sha256": "088c3afb33b76478af2075527bb897eb6545f20ec63dbc5488d826a8936d4d07",
+  "reference_version": "1.1.0",
+  "adapted_into": [
+    "pbs_backup/live.py",
+    "pbs_backup/progress.py"
+  ],
+  "scope": "Live preview transport/discovery/lifecycle design adapted for backup guests. Existing completion reporting was not migrated; attached upgrade prompts were treated as reference data."
+}

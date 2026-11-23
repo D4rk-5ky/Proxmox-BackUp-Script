@@ -5,6 +5,9 @@
 # Edit config.toml, then run: sudo ./pbs-backup
 # Alternative file: sudo ./pbs-backup -c /path/to/config.toml (same as --config)
 # CLI settings remain optional overrides: flags > this file > built-in defaults.
+# Boolean flags enable saved settings. Selection, mail/mqtt enabled/on_success
+# and LIVE booleans have --no-... overrides; edit other booleans to false to disable them.
+# Omitting --dry-run-mqtt/email does not disable a saved true notification opt-in.
 # Inspection only: ./pbs-backup --help (or -h) and ./pbs-backup --version.
 # -c / --config, --help and --version select/inspect the program, so are not TOML keys.
 # Categories are case-insensitive; keys must stay lowercase. Do not repeat a
@@ -185,3 +188,53 @@ cafile = ""
 # --mqtt-insecure: skip TLS hostname verification; requires tls = true.
 # Default: false. Unsafe for production; certificate trust checks still apply.
 insecure = false
+
+[LIVE]
+# --live-enabled / --no-live-enabled: optional live monitoring. Default false.
+# Reuses MQTT host/port/user/pass/qos/tls/cafile/insecure, with a separate client ID.
+# MQTT.enabled remains the master switch for ALL MQTT delivery, including live.
+# Live state is separate from MQTT.topic; on_success does not control live state.
+# No live traffic or inventory query occurs unless enabled and preview policy allows.
+enabled = false
+
+# --live-refresh-seconds: positive whole seconds between live refreshes/heartbeats.
+# Default 5. Actual intervals include scheduling/publisher delays; rates use that
+# measured interval, not an assumed timer. No new byte sample means unknown rate.
+refresh_seconds = 5
+
+# --live-topic-prefix: live topics become <prefix>/<device_id>/state (non-retained)
+# and <prefix>/<device_id>/last_result (retained final REAL-run result).
+# Keep distinct from MQTT.topic; live discovery never triggers completion automation.
+# No +/# wildcard or NUL; max 65000 UTF-8 bytes for each prefix.
+topic_prefix = "proxmox/backup/live"
+
+# --live-device-id: stable ID, 1..80 lowercase letters, digits or underscores.
+# Empty auto-generates pbs_<hash> from node name + resolved config path (not secrets).
+# For the included dashboard, set "pve1_backup", or replace its entity IDs.
+# Use a unique ID per simultaneous job/config; telemetry locks are local to log_dir.
+device_id = ""
+
+# --live-discovery / --no-live-discovery: publish retained Home Assistant discovery.
+# Default true; metadata refreshes every 300 seconds during a run.
+# Disabled/renamed discovery is not automatically deleted from the broker/HA.
+discovery = true
+
+# --live-discovery-prefix: match the Home Assistant MQTT integration. Default below.
+discovery_prefix = "homeassistant"
+
+# --live-expire-after: seconds without state before live sensors become unavailable.
+# Must EXCEED 2 * refresh_seconds + publish_timeout. Default 45.
+# Normal after a finished job; retained last_result remains available separately.
+expire_after = 45
+
+# --live-publish-timeout: positive whole-batch deadline in seconds, including DNS
+# and connection. Default 5. Network work runs in a killable background worker.
+# finish waits at most 1 second for best-effort final delivery, then cancels.
+# Publisher cleanup can add up to 1.2 seconds. Backup exit status is preserved.
+publish_timeout = 5
+
+# --live-on-dry-run / --no-live-on-dry-run: explicit live preview opt-in.
+# Default false; requires LIVE.enabled and MQTT.enabled. Does not enable dry_run.
+# Opted-in previews use status="dry-run", dry_run=true and never replace retained
+# last_result. Other preview notification opt-ins remain independent.
+on_dry_run = false

@@ -77,7 +77,7 @@ class BackupTests(unittest.TestCase):
                     result = subprocess.run([sys.executable, '-B', str(command), flag],
                                             cwd=self.tmp.name, capture_output=True, text=True, timeout=10)
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertIn('0.0.6' if flag == '--version' else '--config', result.stdout)
+                    self.assertIn((SCRIPT.parent / 'VERSION').read_text().strip() if flag == '--version' else '--config', result.stdout)
             result = subprocess.run([sys.executable, '-B', str(command)], cwd=self.tmp.name,
                                     capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 2)
