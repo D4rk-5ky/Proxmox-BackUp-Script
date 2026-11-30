@@ -1,10 +1,26 @@
 # Proxmox → PBS backup with MQTT status
 
-Current version: **0.0.8**.
+Current version: **0.0.9**.
 
 Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then run **`sudo ./pbs-backup`**. Settings flags are not needed. The app backs up VMs and containers through `vzdump`, keeps full logs in a **`logs/` folder beside the script**, writes **only error messages to `.err`**, and sends enabled failure notifications. Success completion email and MQTT events are disabled by default. Optional live MQTT monitoring is configured separately in `[LIVE]`.
 
 ⚠️ AI-assisted / vibe-coded experimental software. Use at your own risk. Read the full disclaimer below before using this on real data.
+
+## Downloadable Linux executable
+
+The GitHub prerelease provides `Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz` and `SHA256SUMS`. This bundle is built on Debian 12 (glibc 2.36) for x86-64 Linux; older glibc and ARM hosts are unsupported. Live Proxmox backup/restore and notification delivery still need validation on your host.
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+tar -xzf Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz
+cd pbs-backup
+./pbs-backup --help
+./pbs-backup --version
+cp -n config.example.toml config.toml
+chmod 600 config.toml
+```
+
+Keep the entire folder, including `_internal/`, together. Edit `config.toml` using the configuration reference below before running `sudo ./pbs-backup`. The supplied template enables dry-run and leaves required destinations empty. The bundle includes Python dependencies; the target still needs Proxmox `vzdump`, `pvesh` where used, and configured local mail delivery where enabled. The source ZIP remains available for review or source-based installation.
 
 ## Installation and first run
 
@@ -58,7 +74,7 @@ After reviewing the preview, change **`dry_run = false`** in `[BACKUP]` and run 
 
 ## Build a standalone executable with PyInstaller
 
-Build on Linux for deployment to Proxmox, using a compatible CPU architecture and a Linux environment no newer than the target's system libraries. PyInstaller does not cross-compile a macOS build into a Linux executable. The source ZIP contains the build script, not a prebuilt Proxmox binary. See [PyInstaller's operating model](https://pyinstaller.org/en/stable/operating-mode.html).
+Build on Linux for deployment to Proxmox, using a compatible CPU architecture and a Linux environment no newer than the target's system libraries. PyInstaller does not cross-compile a macOS build into a Linux executable. The source ZIP contains the build script. The separate Linux executable archive contains the prebuilt executable and its complete supporting folder. See [PyInstaller's operating model](https://pyinstaller.org/en/stable/operating-mode.html).
 
 ```bash
 python3 -m venv .build-venv

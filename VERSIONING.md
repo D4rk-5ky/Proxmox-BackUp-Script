@@ -15,7 +15,14 @@ This is the canonical versioning.md document, named `VERSIONING.md`. Keep histor
 
 ## Release rules
 
-Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.8; the next release is 0.0.9. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.9; the next release is 0.0.10. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+
+## 0.0.9 — 2026-11-30
+
+- Publish a prerelease from the cleaned Next history with a native Linux x86-64 PyInstaller onedir executable archive and the complete runnable source archive. Keep the existing build.py workflow and all backup, selection, notification, authentication and safety behavior unchanged.
+- Advance VERSION and the package version by one patch; update current-use README, automation version comments, verification and the function/command map. Retain original disclaimers and every historical release record.
+- Build in an isolated official Python 3.11 / Debian 12 environment using generic /src and /out paths. Keep private configuration, logs, Git metadata, historical bytecode and the private audit backup out of release assets. Record resolved build dependencies, image digest, checksums and validation limits.
+- Preserve the previous release manifests and verification under provenance/releases/0.0.8; regenerate the current prior-source manifest and release checksums. No historical commit or release version is changed by this new release.
 
 ## 0.0.8 — 2026-11-23
 

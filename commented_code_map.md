@@ -344,3 +344,7 @@ These functions keep observation/networking separate from backup ownership and c
 | pbs-backup --pbs-live-worker (internal only) | Exact private worker dispatch reads credentials/messages from stdin and publishes a bounded batch; not a backup or public config flag. Source and frozen launches share this hook. |
 
 The builder's existing collect-submodules options automatically include the two new package modules and Paho publish support; it now copies PROXMOX_OUTPUT.md as well as the full homeassistant directory so packaged usage links resolve. No new runtime dependency is required. The existing config example, CLI and shared parser remain the source of types/defaults; LIVE uses its own prefix-to-destination mapping in CONFIG_SECTIONS.
+
+## 0.0.9 release distribution commands
+
+No application functions or command behavior changed. `python3 build.py --output-dir /out/dist --work-dir /out/build` uses the existing isolated native onedir builder; distribute its entire pbs-backup folder, including _internal. `sha256sum -c SHA256SUMS --ignore-missing` checks downloaded asset integrity; `tar -xzf Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz` extracts the runnable folder. `./pbs-backup --help` and `--version` inspect the binary before configuration or backup work. The existing cp/chmod setup keeps real credentials external. `BUILD_INFO.json` records generic build-environment metadata and validation; `provenance/releases/0.0.8` preserves previous verification and manifests.

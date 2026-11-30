@@ -1,0 +1,41 @@
+{
+  "version": "0.0.9",
+  "status": "prerelease",
+  "date": "2026-11-30",
+  "source_base_commit": "ad58faed4204b2d33297968b0a05091b6032956d",
+  "build_image": "docker.io/library/python:3.11-slim-bookworm",
+  "build_image_digest": "sha256:0f6686ddd2ccdb042d2b5b15f1cc6f015b2fdf5dc159fcccd9d4ad9d70904898",
+  "architecture": "x86_64",
+  "build_os": "Debian 12",
+  "build_glibc": "2.36",
+  "supported_glibc_baseline": "2.36",
+  "python": "3.11.18",
+  "dependencies": [
+    "altgraph==0.17.5",
+    "packaging==26.4",
+    "paho-mqtt==2.2.0",
+    "pyinstaller==6.22.3",
+    "pyinstaller-hooks-contrib==2026.10",
+    "tomli==2.5.0"
+  ],
+  "build_command": "python build.py --output-dir /out/dist --work-dir /out/build",
+  "source_path": "/src",
+  "tests_passed": 87,
+  "binary_verification": {
+    "privacy_scan": "passed: known original private identities, build directory and current workstation username absent from raw files and decompressed Python payloads",
+    "maximum_required_glibc": "2.35",
+    "files": 93,
+    "decompressed_members": 638,
+    "code_objects": 18205
+  },
+  "smoke_checks": [
+    "frozen --help",
+    "frozen --version: 0.0.9",
+    "network-disabled frozen dry-run with fake vzdump: return 0, command not executed"
+  ],
+  "limits": [
+    "No live Proxmox/PBS backup or restore, MQTT/TLS, mail or Home Assistant delivery test.",
+    "No ARM or older-glibc executable; keep full onedir bundle together.",
+    "Bundled runtime bytecode is required; historical project caches and private settings are excluded."
+  ]
+}
