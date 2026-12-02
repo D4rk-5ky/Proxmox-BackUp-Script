@@ -39,7 +39,7 @@ def main() -> int:
         except (ImportError, ModuleNotFoundError):
             found = False
         if not found:
-            parser.error(f"Missing build dependency {module}. Install requirements-build.txt in a virtual environment.")
+            parser.error(f"Missing build dependency {module}. Install dependencies.txt in a Python 3 virtual environment; see BUILDING.md.")
     output.mkdir(parents=True, exist_ok=True)
     work = args.work_dir.expanduser().resolve()
     work.mkdir(parents=True, exist_ok=True)

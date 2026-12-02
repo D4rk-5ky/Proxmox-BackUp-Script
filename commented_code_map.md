@@ -348,3 +348,11 @@ The builder's existing collect-submodules options automatically include the two 
 ## 0.0.9 release distribution commands
 
 No application functions or command behavior changed. `python3 build.py --output-dir /out/dist --work-dir /out/build` uses the existing isolated native onedir builder; distribute its entire pbs-backup folder, including _internal. `sha256sum -c SHA256SUMS --ignore-missing` checks downloaded asset integrity; `tar -xzf Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz` extracts the runnable folder. `./pbs-backup --help` and `--version` inspect the binary before configuration or backup work. The existing cp/chmod setup keeps real credentials external. `BUILD_INFO.json` records generic build-environment metadata and validation; `provenance/releases/0.0.8` preserves previous verification and manifests.
+
+## 0.0.10 venv and executable build workflow
+
+- `dependencies.txt`: complete pip build dependency list; Paho MQTT is the runtime client, PyInstaller bundles the executable, and Tomli is always included as the TOML fallback. `requirements-build.txt` forwards to it for existing callers.
+- `python3 -m venv .venv` and `. .venv/bin/activate`: create and select an isolated project build interpreter. `python -m pip install -r dependencies.txt` installs only into that venv; `python -m pip check` verifies dependency consistency.
+- `python build.py --output-dir dist --work-dir build`: existing onedir build function; the only function change is its diagnostic pointing to dependencies.txt and BUILDING.md. Existing destination protection, dependency checks and temporary-work cleanup are unchanged.
+- `tar -C dist -czf binaries/Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz pbs-backup` packages the complete runnable folder. The adjacent SHA256SUMS checks archive integrity; .gitignore excludes the source venv, temporary work, raw dist trees and caches.
+- `BUILDING.md` documents all prerequisite, activation, testing, build, packaging and deployment commands. `binaries/` holds only the verified distributable archive/checksum. Prior 0.0.9 evidence remains under provenance/releases/0.0.9.

@@ -15,7 +15,15 @@ This is the canonical versioning.md document, named `VERSIONING.md`. Keep histor
 
 ## Release rules
 
-Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.9; the next release is 0.0.10. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.10; the next release is 0.0.11. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+
+## 0.0.10 — 2026-12-02
+
+- Add dependencies.txt with the complete Python venv build dependencies: Paho MQTT, PyInstaller and unconditional Tomli. Keep requirements-build.txt as a compatibility alias and requirements.txt for runtime-only installs.
+- Add BUILDING.md with Debian prerequisites, Python 3 venv activation, installation, pip check, existing offline tests, native build, archive/checksum and deployment commands. Update the README and code map to use these steps.
+- Extend .gitignore for .venv/, venv/ and alternate dist-*/ build output; preserve existing cache, build, dist, .build-venv and private-config exclusions. Update only the builder's missing-dependency diagnostic to point at dependencies.txt and BUILDING.md; backup/runtime behavior is unchanged.
+- Build the native Linux x86-64 onedir executable in a fresh isolated Python 3.11 venv on Debian 12. Track only the verified complete executable archive and checksum under binaries/; exclude the venv and temporary build/output directories from committed source.
+- Advance the version exactly one patch, preserve previous manifests/verification/build metadata under provenance/releases/0.0.9, and regenerate current verification and checksums. Publish the successful result to Next without altering historical release tags.
 
 ## 0.0.9 — 2026-11-30
 

@@ -1,279 +1,264 @@
 {
-  "source_git_commit": "ad58faed4204b2d33297968b0a05091b6032956d",
-  "source_version": "0.0.8",
-  "version": "0.0.9",
+  "source_git_commit": "4538cdcff536914141fee233e8feb84936da723c",
+  "source_version": "0.0.9",
+  "version": "0.0.10",
   "previous_files": [
     {
       "relative_path": ".gitignore",
       "bytes": 356,
       "sha256": "1d48a3e673bcda8b722eddaf6e96538db61e3dd163d18da2c427a034920b23f3",
-      "git_blob": "c450fdca6bd6024e7d89288d99ff41f8d069b044",
-      "release_status": "unchanged"
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "BUILD_INFO.json",
+      "bytes": 1534,
+      "sha256": "5394e51e4b19951ff688e80c897cfb8efd8fd76e6d4a70fe718247fb10793ac4",
+      "release_status": "updated"
     },
     {
       "relative_path": "LEGAL.md",
       "bytes": 1385,
       "sha256": "a60677aaafa472394e198454788240c91f520b1d778f2952f92e77431c096cd2",
-      "git_blob": "63782187b31095da987a10f1c0f2314386a2f7a7",
       "release_status": "unchanged"
     },
     {
       "relative_path": "ORIGINAL_MANIFEST.json",
       "bytes": 1790,
       "sha256": "e69cadb2bad699ee2584d6ed983a6403ce9d77cd69966954a716a750852fec6b",
-      "git_blob": "db82617b1e6b4fe342c90b5c6df0aa2ba9b0a5d5",
       "release_status": "unchanged"
     },
     {
       "relative_path": "PREVIOUS_RELEASE_MANIFEST.json",
-      "bytes": 7922,
-      "sha256": "a5ef311429a96f83667ac220f8e5ec4d1a7ef9a225742c006c85e52e581bd0ab",
-      "git_blob": "e8dbf7e88865ef91039196125513eaab08ae4e9d",
+      "bytes": 10550,
+      "sha256": "7caea5ebf3a17935f79e9e6070ff428c0090098a13d356b0b2caa2f872ab56f7",
       "release_status": "updated"
     },
     {
       "relative_path": "PROXMOX_OUTPUT.md",
       "bytes": 6336,
       "sha256": "057a0991622817041d80a89ba6b7934d9b01a73bf1ad3154bfa630f599bd1904",
-      "git_blob": "b085400697b7aa6986efa71883635028031029f5",
       "release_status": "unchanged"
     },
     {
       "relative_path": "Proxmox-PBS-backup-result.yaml",
       "bytes": 8812,
-      "sha256": "6b701c3f9e0f6b77eede1366facbbe0c16fa983c44dd198b5c15db10270bd012",
-      "git_blob": "659056f9a7dfc5b66a7cdf5cd3c8ada026f6cdc0",
+      "sha256": "38c79211bc9a579be8909c526ce3ddd8dc3c7ef14b90d9389ff6a0fcb743b1eb",
       "release_status": "updated"
     },
     {
       "relative_path": "README.md",
-      "bytes": 33474,
-      "sha256": "bc7e429295b7bf437e644b59e73cbdc815b831c8cc7f4bdb7f2cb4387702c470",
-      "git_blob": "d83525caab6efd810799126b814a3b2c2cd4479b",
+      "bytes": 34568,
+      "sha256": "67611b0e8a6b5b046b156617d22019db53382ad9814d63bca76e16edf2f1012b",
       "release_status": "updated"
     },
     {
       "relative_path": "RELEASE_MANIFEST.sha256",
-      "bytes": 3471,
-      "sha256": "240ddf260d92abd92335b3e1f7a979bf446db061fb03f62e08a0850730ed052e",
-      "git_blob": "a6ac5fb40a8fe75a8748944a48aa1f185c85aa66",
+      "bytes": 3552,
+      "sha256": "2e33c55956f42c568fa9ccc4f9cabb691195a2f7ed7d2f9f002679a85d6ca93c",
       "release_status": "updated"
     },
     {
       "relative_path": "VERIFICATION.md",
-      "bytes": 8894,
-      "sha256": "dfeafb03f7f29a0ebd0279f3bdb4fc2d7dc3c0385d4a3b502d31d5756b5e2156",
-      "git_blob": "658d911895c13b917f8a3e78bab95a367598a429",
+      "bytes": 2757,
+      "sha256": "e2bd75363963745ca00b79bda6cb64b11e6ac316cb8c1f9035535c9ec8666c34",
       "release_status": "updated"
     },
     {
       "relative_path": "VERSION",
       "bytes": 6,
-      "sha256": "7105589d4dbff8c4bfb35a52b415c9157683ff001725ac002ceb245a53590fd9",
-      "git_blob": "d169b2f2d0a4961be2e01a31cebeffdefac24e43",
+      "sha256": "8e26776d08f7af45c99612b3a4d3c32d7dd10cc11ce6064291aeee1814c88922",
       "release_status": "updated"
     },
     {
       "relative_path": "VERSIONING.md",
-      "bytes": 26253,
-      "sha256": "6554039ec68f215829559c9517eeab9b7a67e21d8aef41995c297a0fba5d6de3",
-      "git_blob": "3e57ac706786001316115a66a36d1490d2263d10",
+      "bytes": 27321,
+      "sha256": "cc0a6c40a40abf715cfb32d10a98a6973e56c96a116eb983b664d0928d9804f8",
       "release_status": "updated"
     },
     {
       "relative_path": "build.py",
       "bytes": 4016,
       "sha256": "eeb72f54c44fad55b12138c0c35e000d17c5406a32f55b9755ef670f8c1919e1",
-      "git_blob": "55e43e54fede3d1f0cd29f81227de5d33792fdf5",
-      "release_status": "unchanged"
+      "release_status": "updated"
     },
     {
       "relative_path": "commented_code_map.md",
-      "bytes": 44709,
-      "sha256": "87756fbddad5962ca3ca71533cbdb63f8676130666aa8fc09bdd38622bc2d9ef",
-      "git_blob": "f2c01ac137be775148f1abb26e19fad901ebf323",
+      "bytes": 45454,
+      "sha256": "a5a6b626b3c0104aae4adfa2c2f3524826f6d7071f5dd3175523933a454ea51a",
       "release_status": "updated"
     },
     {
       "relative_path": "config.example.toml",
       "bytes": 12240,
       "sha256": "a2777dc7844430808faf84be9db548e1c695000fa4f011f2d2555c4af0521e57",
-      "git_blob": "6dd2f6f7a3b4edf4e48112183349b977eaab1ec4",
       "release_status": "unchanged"
     },
     {
       "relative_path": "examples/live-payloads.json",
       "bytes": 5871,
       "sha256": "5172a3966691cc2471d9ed6f3e182fd8c7e4cb7301cd66ba6b2d65c0591382d5",
-      "git_blob": "ab6ae393d5b8cd67e59cf0c637774a4161857fbe",
       "release_status": "unchanged"
     },
     {
       "relative_path": "homeassistant/LIVE_PREVIEW.md",
       "bytes": 6450,
       "sha256": "d1bb4938ad27272481f613dade4c450a9d192852e4071a8c355256552cbd5126",
-      "git_blob": "1c0beaaa0d343ae0a33e5002a7866aa08c3a796b",
       "release_status": "unchanged"
     },
     {
       "relative_path": "homeassistant/README.md",
       "bytes": 9583,
       "sha256": "e646e9417f85121e496dae7c4d30743e6c0a4b87d0aff404a6ce8d7000faa152",
-      "git_blob": "629f34213fd8d076942e371cdbdd63384d5ab35a",
       "release_status": "unchanged"
     },
     {
       "relative_path": "homeassistant/live-dashboard.yaml",
       "bytes": 2740,
       "sha256": "56d24daff6051eea81fca01d1565c01c93c6f225515857329a3d9f8c42b1bb4b",
-      "git_blob": "610a97ee8c7d84e4ce6ad1d706c1fc3c5a600e29",
       "release_status": "unchanged"
     },
     {
       "relative_path": "homeassistant/pbs-backup.yaml",
       "bytes": 8812,
-      "sha256": "6b701c3f9e0f6b77eede1366facbbe0c16fa983c44dd198b5c15db10270bd012",
-      "git_blob": "659056f9a7dfc5b66a7cdf5cd3c8ada026f6cdc0",
+      "sha256": "38c79211bc9a579be8909c526ce3ddd8dc3c7ef14b90d9389ff6a0fcb743b1eb",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs-backup",
       "bytes": 283,
       "sha256": "d4503143ce40c49fcd29eea4e1667401a5b63afbb112b521ce724067eaa7e027",
-      "git_blob": "b8fd83372c14f0a93e594f6be0e67c202606bee4",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/__init__.py",
       "bytes": 99,
-      "sha256": "dacf5a27036e3abff982759467f43aaf023d819ea50a9592bdd9c0de68f12a44",
-      "git_blob": "c98dc0b5f179ae014f86bc4882b55fbdff31b858",
+      "sha256": "61a9377876ae860c154b97ae4528c93af47c5af48bae6366c57e38b7daf1ea0a",
       "release_status": "updated"
     },
     {
       "relative_path": "pbs_backup/app.py",
       "bytes": 5270,
       "sha256": "2201ce11a96cffcc82550f09d912377f5bea6187e643e1deca6462e1e39efb35",
-      "git_blob": "29dcc04c83e5ba4d77902fcf4043726759ed5d7a",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/backup.py",
       "bytes": 7703,
       "sha256": "fcc4371b05d9b2ab040fd3048cef3b1a8db0d4e584987beaade695ed6fc3827e",
-      "git_blob": "b54c91e668380740a23e6a7758be3023a64b12c1",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/cli.py",
       "bytes": 17113,
       "sha256": "fb43efc731fcc79c288eb4408cf3054f52d293e1187ea5cc70387be1c405968c",
-      "git_blob": "abed95e979ea970c56599b38500253a1310b664f",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/live.py",
       "bytes": 13396,
       "sha256": "758fb5d3427b7889f269f2ec0446cae3f5333e5adc9064299e4f577e3bd94832",
-      "git_blob": "37e5fce3c269468a4ed0ed102730dc2b629827a8",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/logging_utils.py",
       "bytes": 2293,
       "sha256": "656b0c554d2c6647c35c01798ade6c47c0962e38b21172622db6ea16ae3096d0",
-      "git_blob": "680af5f82185feac4c8400190897cf4522796569",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/notifications.py",
       "bytes": 7460,
       "sha256": "ef02a859aa5ce21885359f2b102ada9a42105405a418bc514c2cf17afd37b299",
-      "git_blob": "536274fab9b93e807fd41eab34443b51e10cb1a7",
       "release_status": "unchanged"
     },
     {
       "relative_path": "pbs_backup/progress.py",
       "bytes": 10721,
       "sha256": "d2420acb34ea43055862a56a68bab4ac1f581a3e70b968e9747f001e37748546",
-      "git_blob": "df75416404c53d3b2a18176f3daca8f9932982ea",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/live-template.json",
       "bytes": 622,
       "sha256": "9b92c43076b5267101d37c6a80f275ddf3dc1c78f437ddf07d03dd890fb51379",
-      "git_blob": "9f1d88f5667ebc6949fb77410114f27f3a019d5e",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/releases/0.0.7/PREVIOUS_RELEASE_MANIFEST.json",
       "bytes": 8836,
       "sha256": "6ae9feac671a607c915afcaa39ea555b86540c362fda2a2d16b75d88e9075100",
-      "git_blob": "5946e64fb62b380fc95e4a88ac3aa7cfbd666743",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/releases/0.0.7/RELEASE_MANIFEST.sha256",
       "bytes": 2494,
       "sha256": "8dc2553a3785a324d26b8891869d3e05f098f4706cbccdc2da01d167edec7ee8",
-      "git_blob": "4a51f9a2ac0cb5e59a6d33ba516b896c1d19f340",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/releases/0.0.8/PREVIOUS_RELEASE_MANIFEST.json",
+      "bytes": 7922,
+      "sha256": "a5ef311429a96f83667ac220f8e5ec4d1a7ef9a225742c006c85e52e581bd0ab",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/releases/0.0.8/RELEASE_MANIFEST.sha256",
+      "bytes": 3471,
+      "sha256": "240ddf260d92abd92335b3e1f7a979bf446db061fb03f62e08a0850730ed052e",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "provenance/releases/0.0.8/VERIFICATION.md",
+      "bytes": 8894,
+      "sha256": "dfeafb03f7f29a0ebd0279f3bdb4fc2d7dc3c0385d4a3b502d31d5756b5e2156",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/supplied-0.0.6/ORIGINAL_MANIFEST.json",
       "bytes": 1790,
       "sha256": "e69cadb2bad699ee2584d6ed983a6403ce9d77cd69966954a716a750852fec6b",
-      "git_blob": "db82617b1e6b4fe342c90b5c6df0aa2ba9b0a5d5",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/supplied-0.0.6/PREVIOUS_RELEASE_MANIFEST.json",
       "bytes": 4765,
       "sha256": "cdd1fddd17aa759f1550755692557ac779b624be78f5297c3d0df362dc8541d0",
-      "git_blob": "f77a46b288d3cefc0f13aa9beb9326153b4b0baf",
       "release_status": "unchanged"
     },
     {
       "relative_path": "provenance/supplied-0.0.6/RELEASE_MANIFEST.sha256",
       "bytes": 2209,
       "sha256": "a264d97e158e82530f9d8727e85682a9f19e5942d93d32a9a113cdc3c6a93ec3",
-      "git_blob": "545089195f42970c6a1b8c795db8d4cbda7a7e99",
       "release_status": "unchanged"
     },
     {
       "relative_path": "requirements-build.txt",
       "bytes": 212,
       "sha256": "0169138284473bf6e88f21bb9bba3738ec42f3ebe4282f6d8ddb1618e947bd4d",
-      "git_blob": "7de007e2b81a01c69f1fd8a89405c037af5d2070",
-      "release_status": "unchanged"
+      "release_status": "updated"
     },
     {
       "relative_path": "requirements.txt",
       "bytes": 55,
       "sha256": "c97368f7d2ea08b0dd148971700eb468cd9cb094bde804b94c9b2c9a15a0fc97",
-      "git_blob": "fbc1a4b50fc57d6738e101ad7543e5ef9826e2c7",
       "release_status": "unchanged"
     },
     {
       "relative_path": "tests/test_build.py",
       "bytes": 5670,
       "sha256": "1ee70de363fe639641ed23aa93b3daba40eeab2244fc251620107de665754e2d",
-      "git_blob": "2403e0ecc02c93e74cd0fe559506fd5f13d23aea",
       "release_status": "unchanged"
     },
     {
       "relative_path": "tests/test_live_progress.py",
       "bytes": 22528,
       "sha256": "c6f849560934511ed379e10840e9770207d48324a6b1d1188122fe8717a56485",
-      "git_blob": "fd15dfb3185cfc76db348c1511caa5659dcc7371",
       "release_status": "unchanged"
     },
     {
       "relative_path": "tests/test_pbs_backup.py",
       "bytes": 43559,
       "sha256": "c06d6b03358d33e49346b0cdca1b8963c81ebc4df5fd6d634562eec6a48ef34e",
-      "git_blob": "1b92fbf1bdef73cf67854fa0383a76f4a2e70c3d",
       "release_status": "unchanged"
     }
   ]

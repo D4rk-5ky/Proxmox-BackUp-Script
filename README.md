@@ -1,6 +1,6 @@
 # Proxmox → PBS backup with MQTT status
 
-Current version: **0.0.9**.
+Current version: **0.0.10**.
 
 Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then run **`sudo ./pbs-backup`**. Settings flags are not needed. The app backs up VMs and containers through `vzdump`, keeps full logs in a **`logs/` folder beside the script**, writes **only error messages to `.err`**, and sends enabled failure notifications. Success completion email and MQTT events are disabled by default. Optional live MQTT monitoring is configured separately in `[LIVE]`.
 
@@ -8,11 +8,11 @@ Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then ru
 
 ## Downloadable Linux executable
 
-The GitHub prerelease provides `Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz` and `SHA256SUMS`. This bundle is built on Debian 12 (glibc 2.36) for x86-64 Linux; older glibc and ARM hosts are unsupported. Live Proxmox backup/restore and notification delivery still need validation on your host.
+The Next branch provides [the executable archive](binaries/Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz) and [SHA256SUMS](binaries/SHA256SUMS) in `binaries/`. This bundle is built on Debian 12 (glibc 2.36) for x86-64 Linux; older glibc and ARM hosts are unsupported. Live Proxmox backup/restore and notification delivery still need validation on your host.
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-tar -xzf Proxmox-BackUp-Script-0.0.9-linux-x86_64.tar.gz
+tar -xzf Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz
 cd pbs-backup
 ./pbs-backup --help
 ./pbs-backup --version
@@ -77,12 +77,16 @@ After reviewing the preview, change **`dry_run = false`** in `[BACKUP]` and run 
 Build on Linux for deployment to Proxmox, using a compatible CPU architecture and a Linux environment no newer than the target's system libraries. PyInstaller does not cross-compile a macOS build into a Linux executable. The source ZIP contains the build script. The separate Linux executable archive contains the prebuilt executable and its complete supporting folder. See [PyInstaller's operating model](https://pyinstaller.org/en/stable/operating-mode.html).
 
 ```bash
-python3 -m venv .build-venv
-.build-venv/bin/python -m pip install -r requirements-build.txt
-.build-venv/bin/python build.py
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r dependencies.txt
+python -m pip check
+python build.py --output-dir dist --work-dir build
+./dist/pbs-backup/pbs-backup --version
+deactivate
 ```
 
-The first command creates an isolated build environment; the second installs application dependencies, PyInstaller and Tomli; the third builds `dist/pbs-backup/`. On systems without venv support, install your distribution's Python venv package first. The build collects all `pbs_backup` and `paho.mqtt` modules and explicitly includes Tomli for older Python builds. It packages the Python runtime and libraries, not system `vzdump`, `pvesh` or sendmail.
+Run these commands from the full source checkout. `dependencies.txt` installs all Python build dependencies, including Paho MQTT, PyInstaller and Tomli, into `.venv/`; the existing builder creates `dist/pbs-backup/`. See [BUILDING.md](BUILDING.md) for Debian prerequisites, tests, packaging and download instructions. `requirements-build.txt` remains a compatible alias. `.venv/`, `venv/`, `.build-venv/`, `build/`, `dist/` and `dist-*/` are ignored; only the tested executable archive and its checksum are tracked in `binaries/`. On systems without venv support, install your distribution's Python venv package first. The build collects all `pbs_backup` and `paho.mqtt` modules and explicitly includes Tomli for older Python builds. It packages the Python runtime and libraries, not system `vzdump`, `pvesh` or sendmail.
 
 Deploy the **entire** `dist/pbs-backup/` directory, including `_internal/`. Inside it, copy `config.example.toml` to `config.toml`, configure it and run `sudo ./pbs-backup`. Config and default `logs/` are beside the executable, never inside `_internal/`. Private settings are external so editing them does not require rebuilding. The builder copies only the public example, README, legal text, version, Proxmox output reference and Home Assistant examples; it does not copy private configs or logs.
 

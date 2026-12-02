@@ -16,6 +16,9 @@ logs/
 build/
 dist/
 .build-venv/
+.venv/
+venv/
+dist-*/
 *.spec
 .pytest_cache/
 .mypy_cache/
