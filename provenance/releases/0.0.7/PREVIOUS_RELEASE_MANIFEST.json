@@ -1,0 +1,248 @@
+{
+  "source_archive": "Proxmox-BackUp-Script-main.zip",
+  "source_archive_sha256": "1a88c829cf38b030184f84b2ffb5492ead298800f9db5048f923d95e926819fa",
+  "source_archive_comment": "d80bf4b4974590015e54b77466af9763fde11cc1",
+  "source_version": "0.0.6",
+  "version": "0.0.7",
+  "previous_files": [
+    {
+      "relative_path": ".gitignore",
+      "bytes": 52,
+      "sha256": "acc5eb4eddb2a5af8ccfd6451052294b7fae54214d07b482fa30c000c9d70d25",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "LEGAL.md",
+      "bytes": 1385,
+      "sha256": "a60677aaafa472394e198454788240c91f520b1d778f2952f92e77431c096cd2",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "ORIGINAL_MANIFEST.json",
+      "bytes": 1790,
+      "sha256": "e69cadb2bad699ee2584d6ed983a6403ce9d77cd69966954a716a750852fec6b",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "PREVIOUS_RELEASE_MANIFEST.json",
+      "bytes": 4765,
+      "sha256": "cdd1fddd17aa759f1550755692557ac779b624be78f5297c3d0df362dc8541d0",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "Proxmox-PBS-backup-result.yaml",
+      "bytes": 8816,
+      "sha256": "5747f0c2ee44d8002cdd21bfb42245eb6ec10224db429b431022e0d43dc0b6ca",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "README.md",
+      "bytes": 28680,
+      "sha256": "30fdaa5d64f4b06a79b5c63b019b37e7b1b5de549b539b4b86880cd9eafd4ead",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "RELEASE_MANIFEST.sha256",
+      "bytes": 2209,
+      "sha256": "a264d97e158e82530f9d8727e85682a9f19e5942d93d32a9a113cdc3c6a93ec3",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "VERIFICATION.md",
+      "bytes": 6790,
+      "sha256": "6599f4ed345e0644eedc146fe5cb78cb9b2716c40c5afa2cf2b61be72664762d",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "VERSION",
+      "bytes": 6,
+      "sha256": "1ad42263137b3f2736f1e9358a51fa2a9affc2e4431846423aaae730107bc5fb",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "VERSIONING.md",
+      "bytes": 18493,
+      "sha256": "236a3e199b2bd27589994ba734c926a2425a6ef14ff70312404d06ddf468ba0f",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "build.py",
+      "bytes": 3709,
+      "sha256": "076c97946e8602e2352672a32f196779d7e0323cbe1cc23c07074e077b63b8be",
+      "supplied_unix_mode": "0o100755",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "commented_code_map.md",
+      "bytes": 31551,
+      "sha256": "0a3c40225899f76a3abb8707755dbec4c6f5a57f94ee32d79b4770dfe5ebbc70",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "config.example.toml",
+      "bytes": 9303,
+      "sha256": "64f0be80025c98b49328cb4b6beb338d3e6f28fca4bd7ae6f94a8bd055eb3486",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "homeassistant/README.md",
+      "bytes": 9970,
+      "sha256": "5a4a020b50be9454a80f8c923d20c5bea87f3a0d97a85b81eae1dda13deddcaa",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "homeassistant/pbs-backup.yaml",
+      "bytes": 8812,
+      "sha256": "b1dcae14ea2af84ae6519844a0cc52b95310b6c3722e8a276ff830d668eda4ff",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "pbs-backup",
+      "bytes": 197,
+      "sha256": "e66a4444187158cf6f4ec3124ecb4eee0f7c0eef4a1ee701fe7d1f4d5dc0e937",
+      "supplied_unix_mode": "0o100755",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "pbs_backup/__init__.py",
+      "bytes": 99,
+      "sha256": "c619346b3ef4921cf62570beca563bef9f63777121403f57b0c7bc72a601cad4",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 267,
+      "sha256": "0670cde663b0c1c3e691a4720d0d32ce32ed54404f01afbd8888ebfcd5166333",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/app.cpython-313.pyc",
+      "bytes": 5567,
+      "sha256": "a6420f5b77a9c047600375e5858ce9cfbca2e6df5359b7ae5fab7c6b48db5cb3",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/backup.cpython-313.pyc",
+      "bytes": 11533,
+      "sha256": "1aa7f6cec28506c1046c8c99bb6afcf6ef28d19f206c4490fee0daf035125f46",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/cli.cpython-313.pyc",
+      "bytes": 16562,
+      "sha256": "5ebbf345e3df64a66066cafae30feed84212ea9bc43d7507967b890887077a4d",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/logging_utils.cpython-313.pyc",
+      "bytes": 4170,
+      "sha256": "6aae891e06cae1a9e97e5e771868b403a03b2139a6a01f330f9ca6d85bd0246d",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/__pycache__/notifications.cpython-313.pyc",
+      "bytes": 10476,
+      "sha256": "4d926c09467d9628ffe2113ca0964ce97492db30234bb2f1f465eaff610feb81",
+      "supplied_unix_mode": "0o0",
+      "release_status": "excluded_generated_bytecode"
+    },
+    {
+      "relative_path": "pbs_backup/app.py",
+      "bytes": 4380,
+      "sha256": "3bed814dc21401ca5d3c4640c7ea076940d710ffbc1b5c6b9682e53fb8dee972",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "pbs_backup/backup.py",
+      "bytes": 6936,
+      "sha256": "36bc744ef623b938edc51021df49cc5b29085842a49bb24a8069e3e08ac8c6da",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "pbs_backup/cli.py",
+      "bytes": 13783,
+      "sha256": "22eb3e831624a48f1baded1488d1085a586f75fb944f67f6e8deaa141f223467",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "pbs_backup/logging_utils.py",
+      "bytes": 2293,
+      "sha256": "656b0c554d2c6647c35c01798ade6c47c0962e38b21172622db6ea16ae3096d0",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "pbs_backup/notifications.py",
+      "bytes": 7460,
+      "sha256": "ef02a859aa5ce21885359f2b102ada9a42105405a418bc514c2cf17afd37b299",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "requirements-build.txt",
+      "bytes": 212,
+      "sha256": "0169138284473bf6e88f21bb9bba3738ec42f3ebe4282f6d8ddb1618e947bd4d",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "requirements.txt",
+      "bytes": 55,
+      "sha256": "c97368f7d2ea08b0dd148971700eb468cd9cb094bde804b94c9b2c9a15a0fc97",
+      "supplied_unix_mode": "0o0",
+      "release_status": "unchanged"
+    },
+    {
+      "relative_path": "tests/test_build.py",
+      "bytes": 4709,
+      "sha256": "775b82020f5a8bb589219e4360097ca6cf0f61272621bd5278a994bff28a6cfb",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    },
+    {
+      "relative_path": "tests/test_pbs_backup.py",
+      "bytes": 43519,
+      "sha256": "bc4eb384fa23633c62dfca749959745b94e31fb64ba7e7e48975855a26117f6f",
+      "supplied_unix_mode": "0o0",
+      "release_status": "updated"
+    }
+  ],
+  "removed_necessary_files": [],
+  "excluded_generated_files": [
+    "pbs_backup/__pycache__/__init__.cpython-313.pyc",
+    "pbs_backup/__pycache__/app.cpython-313.pyc",
+    "pbs_backup/__pycache__/backup.cpython-313.pyc",
+    "pbs_backup/__pycache__/cli.cpython-313.pyc",
+    "pbs_backup/__pycache__/logging_utils.cpython-313.pyc",
+    "pbs_backup/__pycache__/notifications.cpython-313.pyc"
+  ],
+  "added_release_files": [
+    "provenance/supplied-0.0.6/ORIGINAL_MANIFEST.json",
+    "provenance/supplied-0.0.6/PREVIOUS_RELEASE_MANIFEST.json",
+    "provenance/supplied-0.0.6/RELEASE_MANIFEST.sha256"
+  ],
+  "verification_basis": "Compared against the actual supplied ZIP. Historical upstream hashes in ORIGINAL_MANIFEST.json were preserved, not independently reverified."
+}

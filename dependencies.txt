@@ -1,0 +1,7 @@
+# Complete Python environment for building the executable in a Python 3 venv.
+# Runtime MQTT client:
+paho-mqtt>=1.6,<3
+# Native executable bundler (build dependency only):
+pyinstaller>=6.11,<7
+# Always bundle the TOML fallback, including when building with Python 3.11+.
+tomli>=2,<3

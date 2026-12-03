@@ -11,11 +11,16 @@ import subprocess
 import sys
 import tempfile
 
+from pbs_backup import __version__
+
 
 def main() -> int:
     """Validate dependencies, build in scratch space and copy only public deployment files."""
     root = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}",
+                        help="Show the application version this builder packages, then exit.")
     parser.add_argument("--output-dir", type=Path, default=root / "dist",
                         help="Parent of the new pbs-backup bundle; relative paths use the working directory.")
     parser.add_argument("--work-dir", type=Path, default=root / "build",
@@ -34,7 +39,7 @@ def main() -> int:
         except (ImportError, ModuleNotFoundError):
             found = False
         if not found:
-            parser.error(f"Missing build dependency {module}. Install requirements-build.txt in a virtual environment.")
+            parser.error(f"Missing build dependency {module}. Install dependencies.txt in a Python 3 virtual environment; see BUILDING.md.")
     output.mkdir(parents=True, exist_ok=True)
     work = args.work_dir.expanduser().resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -56,7 +61,7 @@ def main() -> int:
             return 1
     # These remain external so users can configure the bundle without rebuilding it.
     # Never copy config.toml, legacy private config candidates, logs, or credentials.
-    for filename in ("config.example.toml", "README.md", "LEGAL.md", "VERSION"):
+    for filename in ("config.example.toml", "README.md", "LEGAL.md", "VERSION", "PROXMOX_OUTPUT.md"):
         shutil.copy2(root / filename, destination / filename)
     shutil.copytree(root / "homeassistant", destination / "homeassistant")
     print(f"Built {destination}. Deploy the entire folder, including _internal/.")

@@ -8,6 +8,7 @@ import sys
 import time
 
 from . import notifications
+from .live import create_monitor
 from .backup import build_vzdump_cmd, resolve_selection, run_command_stream
 from .cli import parse_args
 from .logging_utils import build_log_paths, ensure_dir, nonempty_file, setup_logger
@@ -53,16 +54,36 @@ def main() -> int:
 
     logger.info("Node=%s Storage=%s Topic=%s", node, args.storage, args.mqtt_topic)
 
+    monitor = None
+    try:
+        monitor = create_monitor(args, logger)
+        if monitor is not None and not monitor.start():
+            monitor.close()
+            monitor = None
+    except Exception:
+        if monitor is not None:
+            monitor.close()
+        monitor = None
+        logger.warning("Cannot start optional live preview; backup proceeds unchanged.")
     start_ts = time.monotonic()
-    rc = run_command_stream(
-        cmd,
-        logger=logger,
-        logfile=logfile,
-        errfile=errfile,
-        timeout=args.timeout,
-        dry_run=args.dry_run,
-    )
-    duration_s = int(time.monotonic() - start_ts)
+    try:
+        options = dict(logger=logger, logfile=logfile, errfile=errfile,
+                       timeout=args.timeout, dry_run=args.dry_run)
+        if monitor is not None:
+            options["observer"] = monitor.feed
+        rc = run_command_stream(cmd, **options)
+        duration_s = int(time.monotonic() - start_ts)
+    except BaseException as exc:
+        if monitor is not None:
+            monitor.finish(130 if isinstance(exc, KeyboardInterrupt) else 255,
+                           interrupted=isinstance(exc, KeyboardInterrupt))
+        raise
+    else:
+        if monitor is not None:
+            monitor.finish(rc)
+    finally:
+        if monitor is not None:
+            monitor.close()
 
     if not args.dry_run:
         logger.info("Notification policy: MQTT enabled=%s on_success=%s; mail enabled=%s on_success=%s (vzdump handles real mail).",
