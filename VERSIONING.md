@@ -15,7 +15,14 @@ This is the canonical versioning.md document, named `VERSIONING.md`. Keep histor
 
 ## Release rules
 
-Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.10; the next release is 0.0.11. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+Every created release advances exactly one patch step. Starting with `major.minor.patch`, increment patch by one while it is below 99. At 99, increment minor and reset patch to zero: **0.0.99 → 0.1.0**, never 0.0.100. The current release is 0.0.11; the next release is 0.0.12. Keep `VERSION`, `pbs_backup.__version__`, this record, verification, and ZIP name consistent. Update CLI/config examples and the code map for every changed option/function. Do not create intermediate numbered releases for working edits.
+
+## 0.0.11 — 2026-12-03
+
+- Merge the cleaned main branch into Next with both parent histories preserved. Regenerate RELEASE_MANIFEST.sha256 from the merged files to resolve its sole merge conflict. The merge itself preserves the complete 0.0.10 source tree.
+- Retain the Python 3 venv build guide, dependencies.txt, compatible requirements-build.txt alias and temporary-directory ignore rules. Update current download/package instructions for 0.0.11 and make checksum commands work when only the current archive is downloaded.
+- Advance the version exactly one patch and rebuild the native Linux x86-64 onedir executable in a fresh isolated Python 3.11 venv on Debian 12. Preserve application behavior and all functions; run the existing offline tests, executable checks and privacy inspection before publishing to Next.
+- Retain the 0.0.10 executable and preserve its build metadata, verification and manifests under provenance/releases/0.0.10. Add the new tested executable archive, update current checksums and exclude the venv and temporary build directories. Historical tags and main are unchanged.
 
 ## 0.0.10 — 2026-12-02
 

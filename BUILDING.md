@@ -41,12 +41,12 @@ Keep the entire `pbs-backup/` directory, including `_internal/`, together. The b
 
 ## Package the tested executable
 
-For version 0.0.10 on x86-64 Linux:
+For version 0.0.11 on x86-64 Linux:
 
 ```bash
 mkdir -p binaries
-tar -C dist -czf binaries/Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz pbs-backup
-(cd binaries && sha256sum Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz > SHA256SUMS)
+tar -C dist -czf binaries/Proxmox-BackUp-Script-0.0.11-linux-x86_64.tar.gz pbs-backup
+(cd binaries && sha256sum Proxmox-BackUp-Script-*-linux-x86_64.tar.gz > SHA256SUMS)
 deactivate
 ```
 
@@ -54,11 +54,11 @@ Only the finished archive and checksum belong in `binaries/`. `.venv/`, `venv/`,
 
 ## Download and use the supplied bundle
 
-The Next branch contains [the 0.0.10 executable archive](binaries/Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz) and [its checksum](binaries/SHA256SUMS). Download both files, then:
+The Next branch contains [the 0.0.11 executable archive](binaries/Proxmox-BackUp-Script-0.0.11-linux-x86_64.tar.gz) and [its checksum](binaries/SHA256SUMS). Download both files, then:
 
 ```bash
-sha256sum -c SHA256SUMS
-tar -xzf Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz
+sha256sum -c SHA256SUMS --ignore-missing
+tar -xzf Proxmox-BackUp-Script-0.0.11-linux-x86_64.tar.gz
 cd pbs-backup
 ./pbs-backup --help
 ./pbs-backup --version

@@ -1,6 +1,6 @@
-# Verification — 0.0.10
+# Verification — 0.0.11
 
-Date: 2026-12-02. Based on cleaned Next commit `4538cdcff536914141fee233e8feb84936da723c`. One patch increment from 0.0.9. Backup/runtime behavior is unchanged; the builder diagnostic now points to the new dependency list and build guide.
+Date: 2026-12-03. Based on cleaned Next commit `8ace2a05259df8248fc4bc923889579e6e94053c`. One patch increment from 0.0.10. Main is merged into Next with both parent histories preserved. The sole checksum conflict was resolved by regenerating the manifest. The merge tree exactly matches previous Next commit `20f6301fb8a65ebe7048b44f7b93475c4349f554`; application and builder behavior are unchanged. Existing venv instructions, dependency list and ignore rules are retained, and download/package examples now use 0.0.11.
 
 ## Checks performed
 
@@ -10,7 +10,7 @@ Date: 2026-12-02. Based on cleaned Next commit `4538cdcff536914141fee233e8feb849
 - Privacy inspection covered 92 generated bundle files, 659 decompressed Python members and 18536 code objects. No known original private identity/build path or current workstation username was found. Generic /src paths and public third-party attribution are retained. Required bundled runtime bytecode is not a historical project cache.
 - Maximum required GLIBC symbol: 2.35. Supported baseline remains the tested Debian 12 / glibc 2.36 environment. No ARM or older-glibc claim.
 - Git ignore checks cover .venv/, venv/, .build-venv/, build/, dist/ and dist-*/. The source manifest and staged file inventory exclude those directories, .git, caches, specs, private settings and logs. Only the tested executable archive and its checksum are included under binaries/.
-- Archive verification checks names, full file coverage, bytes, modes, gzip/tar extraction, source ZIP CRC and SHA-256. The extracted executable is checked again with --help/--version. No source path from 0.0.9 is removed; previous build/verification/manifests are preserved under provenance/releases/0.0.9.
+- Archive verification checks names, full file coverage, bytes, modes, gzip/tar extraction, source ZIP CRC and SHA-256. The extracted executable is checked again with --help/--version. No source path from 0.0.10 is removed; previous build/verification/manifests are preserved under provenance/releases/0.0.10.
 
 ## Limits
 

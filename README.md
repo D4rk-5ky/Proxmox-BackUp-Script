@@ -1,6 +1,6 @@
 # Proxmox → PBS backup with MQTT status
 
-Current version: **0.0.10**.
+Current version: **0.0.11**.
 
 Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then run **`sudo ./pbs-backup`**. Settings flags are not needed. The app backs up VMs and containers through `vzdump`, keeps full logs in a **`logs/` folder beside the script**, writes **only error messages to `.err`**, and sends enabled failure notifications. Success completion email and MQTT events are disabled by default. Optional live MQTT monitoring is configured separately in `[LIVE]`.
 
@@ -8,11 +8,11 @@ Copy **`config.example.toml`** to **`config.toml`**, edit your settings, then ru
 
 ## Downloadable Linux executable
 
-The Next branch provides [the executable archive](binaries/Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz) and [SHA256SUMS](binaries/SHA256SUMS) in `binaries/`. This bundle is built on Debian 12 (glibc 2.36) for x86-64 Linux; older glibc and ARM hosts are unsupported. Live Proxmox backup/restore and notification delivery still need validation on your host.
+The Next branch provides [the executable archive](binaries/Proxmox-BackUp-Script-0.0.11-linux-x86_64.tar.gz) and [SHA256SUMS](binaries/SHA256SUMS) in `binaries/`. This bundle is built on Debian 12 (glibc 2.36) for x86-64 Linux; older glibc and ARM hosts are unsupported. Live Proxmox backup/restore and notification delivery still need validation on your host.
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-tar -xzf Proxmox-BackUp-Script-0.0.10-linux-x86_64.tar.gz
+tar -xzf Proxmox-BackUp-Script-0.0.11-linux-x86_64.tar.gz
 cd pbs-backup
 ./pbs-backup --help
 ./pbs-backup --version

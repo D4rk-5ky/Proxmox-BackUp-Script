@@ -1,5 +1,5 @@
 # Replace the existing automation in Home Assistant's "Edit in YAML" editor.
-# Generic example for pbs-backup 0.0.10. No Python changes required.
+# Generic example for pbs-backup 0.0.11. No Python changes required.
 # Before use, change both topic values to match your existing MQTT setup.
 # All results, including previews, arrive on the same normal status topic.
 # MQTT.on_success must be true for the script to emit real-success events.
